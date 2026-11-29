@@ -43,7 +43,7 @@
    "fieldname": "priority",
    "fieldtype": "Select",
    "label": "Priority",
-   "options": "Low\\nNormal\\nHigh\\nUrgent",
+   "options": "Low\nNormal\nHigh\nUrgent",
    "default": "Normal",
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -52,7 +52,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Open\\nIn Progress\\nDone",
+   "options": "Open\nIn Progress\nDone",
    "default": "Open",
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -125,6 +125,6 @@
  ],
  "autoname": "format:MNT-{#####}",
  "icon": "fa fa-wrench",
- "allow_rename": 0,
- "track_changes": 1
+ "track_changes": 1,
+ "allow_rename": 0
 }

@@ -51,7 +51,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Open\\nPosted to Room\\nPaid\\nCancelled",
+   "options": "Open\nPosted to Room\nPaid\nCancelled",
    "default": "Open",
    "read_only": 1,
    "in_list_view": 1,

@@ -60,7 +60,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Open\\nClosed\\nCancelled",
+   "options": "Open\nClosed\nCancelled",
    "default": "Open",
    "in_standard_filter": 1
   }
@@ -106,6 +106,6 @@
  ],
  "autoname": "format:SES-{#####}",
  "icon": "fa fa-clock-o",
- "allow_rename": 0,
- "track_changes": 1
+ "track_changes": 1,
+ "allow_rename": 0
 }

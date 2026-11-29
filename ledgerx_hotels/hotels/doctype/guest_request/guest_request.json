@@ -33,7 +33,7 @@
    "fieldname": "request_type",
    "fieldtype": "Select",
    "label": "Type",
-   "options": "Request\\nComplaint\\nLost and Found\\nCompliment",
+   "options": "Request\nComplaint\nLost and Found\nCompliment",
    "default": "Request",
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -52,7 +52,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Open\\nIn Progress\\nClosed",
+   "options": "Open\nIn Progress\nClosed",
    "default": "Open",
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -119,6 +119,6 @@
  ],
  "autoname": "format:GR-{#####}",
  "icon": "fa fa-comments",
- "allow_rename": 0,
- "track_changes": 1
+ "track_changes": 1,
+ "allow_rename": 0
 }

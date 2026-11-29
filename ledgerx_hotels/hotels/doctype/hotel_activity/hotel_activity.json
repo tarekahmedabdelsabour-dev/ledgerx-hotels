@@ -36,7 +36,7 @@
    "fieldname": "category",
    "fieldtype": "Select",
    "label": "Category",
-   "options": "Pool\\nBeach\\nWater Sports\\nSpa\\nSports\\nTrip\\nEntertainment\\nKids\\nOther",
+   "options": "Pool\nBeach\nWater Sports\nSpa\nSports\nTrip\nEntertainment\nKids\nOther",
    "default": "Other",
    "in_list_view": 1
   },
@@ -130,6 +130,6 @@
  "autoname": "field:activity_name",
  "title_field": "activity_name",
  "icon": "fa fa-life-ring",
- "allow_rename": 0,
- "track_changes": 1
+ "track_changes": 1,
+ "allow_rename": 0
 }

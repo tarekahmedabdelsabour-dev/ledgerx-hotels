@@ -48,7 +48,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Draft\\nRooms Created\\nConfirmed\\nCancelled",
+   "options": "Draft\nRooms Created\nConfirmed\nCancelled",
    "default": "Draft",
    "read_only": 1,
    "in_list_view": 1,
@@ -75,7 +75,7 @@
    "fieldname": "meal_plan",
    "fieldtype": "Select",
    "label": "Meal Plan",
-   "options": "Room Only\\nBed & Breakfast\\nHalf Board\\nFull Board\\nAll Inclusive",
+   "options": "Room Only\nBed & Breakfast\nHalf Board\nFull Board\nAll Inclusive",
    "default": "Bed & Breakfast",
    "reqd": 1
   },
@@ -90,7 +90,7 @@
    "fieldname": "source",
    "fieldtype": "Select",
    "label": "Source",
-   "options": "Corporate\\nAgent",
+   "options": "Corporate\nAgent",
    "default": "Agent"
   },
   {

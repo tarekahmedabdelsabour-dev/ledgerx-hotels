@@ -36,7 +36,7 @@
    "fieldname": "outlet_type",
    "fieldtype": "Select",
    "label": "Type",
-   "options": "Restaurant\\nCafe\\nBar\\nPool Bar\\nBeach\\nSpa\\nShop\\nOther",
+   "options": "Restaurant\nCafe\nBar\nPool Bar\nBeach\nSpa\nShop\nOther",
    "default": "Restaurant",
    "in_list_view": 1
   },
@@ -127,6 +127,6 @@
  "autoname": "field:outlet_name",
  "title_field": "outlet_name",
  "icon": "fa fa-cutlery",
- "allow_rename": 0,
- "track_changes": 1
+ "track_changes": 1,
+ "allow_rename": 0
 }

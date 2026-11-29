@@ -312,7 +312,7 @@ doctype("Guest Folio", [
 doctype("Outlet", [
 	f("outlet_name", "Data", "Outlet", reqd=1, unique=1, in_list_view=1),
 	f("hotel", "Link", "Hotel", options="Hotel", reqd=1, in_list_view=1, in_standard_filter=1),
-	f("outlet_type", "Select", "Type", options="Restaurant\\nCafe\\nBar\\nPool Bar\\nBeach\\nSpa\\nShop\\nOther", default="Restaurant", in_list_view=1),
+	f("outlet_type", "Select", "Type", options="Restaurant\nCafe\nBar\nPool Bar\nBeach\nSpa\nShop\nOther", default="Restaurant", in_list_view=1),
 	f("enabled", "Check", "Enabled", default=1),
 	col("cb1"),
 	f("included_in_meal_plans", "Check", "Meal Plans Are Served Here", default=1,
@@ -336,7 +336,7 @@ doctype("Outlet Order", [
 	f("order_time", "Datetime", "Time", reqd=1, default="Now"),
 	f("table_no", "Data", "Table"),
 	col("cb1"),
-	f("status", "Select", "Status", options="Open\\nPosted to Room\\nPaid\\nCancelled", default="Open", read_only=1, in_list_view=1, in_standard_filter=1, no_copy=1),
+	f("status", "Select", "Status", options="Open\nPosted to Room\nPaid\nCancelled", default="Open", read_only=1, in_list_view=1, in_standard_filter=1, no_copy=1),
 	f("currency", "Link", "Currency", options="Currency", reqd=1, description="The currency of the bill (the room's, or the one the customer pays in)."),
 	sec("sb_who", "Who Pays"),
 	f("reservation", "Link", "Room (Checked-in Reservation)", options="Reservation", description="Leave empty for someone who is not staying: they pay on the spot."),
@@ -355,7 +355,7 @@ doctype("Outlet Order", [
 doctype("Hotel Activity", [
 	f("activity_name", "Data", "Activity", reqd=1, unique=1, in_list_view=1),
 	f("outlet", "Link", "Outlet", options="Outlet", in_standard_filter=1, description="The spa, beach or pool that runs it (for the revenue account and cost center)."),
-	f("category", "Select", "Category", options="Pool\\nBeach\\nWater Sports\\nSpa\\nSports\\nTrip\\nEntertainment\\nKids\\nOther", default="Other", in_list_view=1),
+	f("category", "Select", "Category", options="Pool\nBeach\nWater Sports\nSpa\nSports\nTrip\nEntertainment\nKids\nOther", default="Other", in_list_view=1),
 	col("cb1"),
 	f("currency", "Link", "Currency", options="Currency", reqd=1),
 	f("price", "Currency", "Price per Person", options="currency", in_list_view=1),
@@ -372,7 +372,7 @@ doctype("Activity Session", [
 	col("cb1"),
 	f("capacity", "Int", "Capacity", reqd=1, in_list_view=1),
 	f("booked", "Int", "Booked", read_only=1, default=0, in_list_view=1),
-	f("status", "Select", "Status", options="Open\\nClosed\\nCancelled", default="Open", in_standard_filter=1),
+	f("status", "Select", "Status", options="Open\nClosed\nCancelled", default="Open", in_standard_filter=1),
 ], autoname="format:SES-{#####}", icon="fa fa-clock-o", perms=perms((MGR, "all"), (FD, "rw")))
 
 doctype("Activity Booking", [
@@ -380,7 +380,7 @@ doctype("Activity Booking", [
 	f("activity", "Link", "Activity", options="Hotel Activity", fetch_from="session.activity", read_only=1, in_list_view=1),
 	f("session_date", "Date", "Date", fetch_from="session.session_date", read_only=1, in_list_view=1),
 	col("cb1"),
-	f("status", "Select", "Status", options="Booked\\nCancelled", default="Booked", read_only=1, in_list_view=1, no_copy=1),
+	f("status", "Select", "Status", options="Booked\nCancelled", default="Booked", read_only=1, in_list_view=1, no_copy=1),
 	f("persons", "Int", "Persons", default=1, reqd=1),
 	f("currency", "Link", "Currency", options="Currency", reqd=1),
 	sec("sb_who", "Who Pays"),
@@ -406,13 +406,13 @@ doctype("Group Booking", [
 	f("group_name", "Data", "Group", reqd=1, in_list_view=1),
 	f("customer", "Link", "Company or Agent", options="Customer", reqd=1, in_list_view=1, in_standard_filter=1),
 	f("hotel", "Link", "Hotel", options="Hotel", reqd=1),
-	f("status", "Select", "Status", options="Draft\\nRooms Created\\nConfirmed\\nCancelled", default="Draft", read_only=1, in_list_view=1, no_copy=1),
+	f("status", "Select", "Status", options="Draft\nRooms Created\nConfirmed\nCancelled", default="Draft", read_only=1, in_list_view=1, no_copy=1),
 	col("cb1"),
 	f("check_in", "Date", "Check-in", reqd=1, in_list_view=1),
 	f("check_out", "Date", "Check-out", reqd=1),
-	f("meal_plan", "Select", "Meal Plan", options="Room Only\\nBed & Breakfast\\nHalf Board\\nFull Board\\nAll Inclusive", default="Bed & Breakfast", reqd=1),
+	f("meal_plan", "Select", "Meal Plan", options="Room Only\nBed & Breakfast\nHalf Board\nFull Board\nAll Inclusive", default="Bed & Breakfast", reqd=1),
 	f("currency", "Link", "Billing Currency", options="Currency", reqd=1),
-	f("source", "Select", "Source", options="Corporate\\nAgent", default="Agent"),
+	f("source", "Select", "Source", options="Corporate\nAgent", default="Agent"),
 	sec("sb_lines", "Rooms Needed"),
 	f("lines", "Table", "Rooms", options="Group Booking Line", reqd=1),
 	f("notes", "Small Text", "Notes"),
@@ -424,10 +424,10 @@ doctype("Group Booking", [
 # ---------------------------------------------------------------- housekeeping and maintenance
 doctype("Housekeeping Task", [
 	f("room", "Link", "Room", options="Hotel Room", reqd=1, in_list_view=1, in_standard_filter=1),
-	f("task_type", "Select", "Task", options="Cleaning After Departure\\nDaily Cleaning\\nTurndown\\nInspection\\nDeep Clean", default="Cleaning After Departure", in_list_view=1),
+	f("task_type", "Select", "Task", options="Cleaning After Departure\nDaily Cleaning\nTurndown\nInspection\nDeep Clean", default="Cleaning After Departure", in_list_view=1),
 	f("task_date", "Date", "Date", default="Today", reqd=1, in_list_view=1, in_standard_filter=1),
 	col("cb1"),
-	f("status", "Select", "Status", options="Open\\nDone", default="Open", in_list_view=1, in_standard_filter=1),
+	f("status", "Select", "Status", options="Open\nDone", default="Open", in_list_view=1, in_standard_filter=1),
 	f("assigned_to", "Link", "Assigned To", options="Employee"),
 	f("notes", "Small Text", "Notes"),
 ], autoname="format:HK-{#####}", icon="fa fa-trash", perms=perms((MGR, "all"), (HK, "rwc"), (FD, "rw")))
@@ -437,8 +437,8 @@ doctype("Maintenance Request", [
 	f("area", "Data", "Area (when it is not a room)", in_list_view=1),
 	f("issue", "Small Text", "Problem", reqd=1),
 	col("cb1"),
-	f("priority", "Select", "Priority", options="Low\\nNormal\\nHigh\\nUrgent", default="Normal", in_list_view=1, in_standard_filter=1),
-	f("status", "Select", "Status", options="Open\\nIn Progress\\nDone", default="Open", in_list_view=1, in_standard_filter=1),
+	f("priority", "Select", "Priority", options="Low\nNormal\nHigh\nUrgent", default="Normal", in_list_view=1, in_standard_filter=1),
+	f("status", "Select", "Status", options="Open\nIn Progress\nDone", default="Open", in_list_view=1, in_standard_filter=1),
 	f("block_room", "Check", "Take the Room Out of Service Until Done"),
 	f("assigned_to", "Link", "Assigned To", options="Employee"),
 	f("resolution", "Small Text", "What Was Done"),
@@ -447,10 +447,10 @@ doctype("Maintenance Request", [
 doctype("Guest Request", [
 	f("reservation", "Link", "Reservation", options="Reservation", in_list_view=1),
 	f("room", "Link", "Room", options="Hotel Room", fetch_from="reservation.room", read_only=1),
-	f("request_type", "Select", "Type", options="Request\\nComplaint\\nLost and Found\\nCompliment", default="Request", in_list_view=1, in_standard_filter=1),
+	f("request_type", "Select", "Type", options="Request\nComplaint\nLost and Found\nCompliment", default="Request", in_list_view=1, in_standard_filter=1),
 	f("details", "Small Text", "Details", reqd=1),
 	col("cb1"),
-	f("status", "Select", "Status", options="Open\\nIn Progress\\nClosed", default="Open", in_list_view=1, in_standard_filter=1),
+	f("status", "Select", "Status", options="Open\nIn Progress\nClosed", default="Open", in_list_view=1, in_standard_filter=1),
 	f("assigned_to", "Link", "Assigned To", options="Employee"),
 	f("outcome", "Small Text", "Outcome"),
 ], autoname="format:GR-{#####}", icon="fa fa-comments", perms=perms((MGR, "all"), (FD, "rwc"), (HK, "rw")))
