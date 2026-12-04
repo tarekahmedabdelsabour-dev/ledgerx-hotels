@@ -53,6 +53,9 @@ class OutletOrder(Document):
 	def post_to_room(self):
 		"""Charge the order to the room: what the plan covers goes in at zero, the rest at the item's price."""
 		self.check_permission("write")
+		_row = frappe.db.get_value(self.doctype, self.name, ['status'], as_dict=True, for_update=True)  # row lock: a double click waits, then sees the result
+		for _k, _v in (_row or {}).items():
+			self.set(_k, _v)
 		self._need_open()
 		if not self.reservation:
 			frappe.throw(_("Choose the room first, or take payment on the spot"))
@@ -78,6 +81,9 @@ class OutletOrder(Document):
 	def pay_now(self, method):
 		"""Someone who is not staying pays on the spot, in any accepted currency."""
 		self.check_permission("write")
+		_row = frappe.db.get_value(self.doctype, self.name, ['status'], as_dict=True, for_update=True)  # row lock: a double click waits, then sees the result
+		for _k, _v in (_row or {}).items():
+			self.set(_k, _v)
 		self._need_open()
 		if self.reservation:
 			frappe.throw(_("This order belongs to a room: post it to the room"))

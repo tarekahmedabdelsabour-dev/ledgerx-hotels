@@ -49,6 +49,9 @@ class ActivityBooking(Document):
 	@frappe.whitelist(methods=["POST"])
 	def pay_now(self, method):
 		self.check_permission("write")
+		_row = frappe.db.get_value(self.doctype, self.name, ['status', 'reservation', 'sales_invoice'], as_dict=True, for_update=True)  # row lock: a double click waits, then sees the result
+		for _k, _v in (_row or {}).items():
+			self.set(_k, _v)
 		if self.status != "Booked" or self.reservation or self.sales_invoice:
 			frappe.throw(_("This booking is not waiting for payment"))
 		if not flt(self.total):

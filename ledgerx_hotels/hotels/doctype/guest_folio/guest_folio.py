@@ -54,6 +54,9 @@ class GuestFolio(Document):
 	def add_payment(self, payment_type, method, amount, reference=None, exchange_rate=None):
 		"""Receive a deposit or payment, or give a refund, in any accepted currency."""
 		self.check_permission("write")
+		_row = frappe.db.get_value(self.doctype, self.name, ['status'], as_dict=True, for_update=True)  # row lock: a double click waits, then sees the result
+		for _k, _v in (_row or {}).items():
+			self.set(_k, _v)
 		self._writable()
 		if payment_type not in ("Deposit", "Payment", "Refund"):
 			frappe.throw(_("Unknown payment type"))
